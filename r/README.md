@@ -13,7 +13,7 @@ GTK and libadwaita are not required for the R wrapper.
 - R
 - A working LPJ-GUESS executable
 - Linux x64, Windows x64, or macOS arm64 for release packages
-- .NET 9 SDK when building the runner from source
+- .NET 11 SDK when building the runner from source
 
 ## Installation
 

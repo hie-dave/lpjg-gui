@@ -32,7 +32,7 @@ published to, and installable from, GitHub releases.
 
 - Gtk4
 - libadwaita
-- .NET 9 SDK
+- .NET 11 SDK
 - Working local build of LPJ-Guess (technically optional, but required in order
   to do anything useful)
 
@@ -59,13 +59,13 @@ Install the following packages:
 
 - Gtk4
 - libadwaita
-- .NET 9 SDK
+- .NET 11 SDK
 
 ## Build
 
 Prerequisites:
 
-- .NET 9 SDK
+- .NET 11 SDK
 - Python 3.11 (if building the Python wheel)
 - R (if building the R package)
 
@@ -140,7 +140,7 @@ R or RStudio.** It detects your platform and installs the package and its R
 dependencies directly, with no manual download. The runner is self-contained,
 so no .NET installation is required to run it.
 
-Alternatively, the R wrapper may be built from source. This requires the .NET 9
+Alternatively, the R wrapper may be built from source. This requires the .NET 11
 SDK on the build machine.
 
 Build and install it from a source checkout with:

@@ -2,12 +2,12 @@
 
 [![CI](https://github.com/hie-dave/lpjg-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/hie-dave/lpjg-gui/actions/workflows/ci.yml)
 
-Python wrapper for LPJ-GUESS simulation runner (via pythonnet + .NET 9)
+Python wrapper for LPJ-GUESS simulation runner (via pythonnet + .NET 11)
 
 ## Build
 
 Prerequisites:
-- .NET 9 SDK
+- .NET 11 SDK
 - Python 3.11 (if building wheel)
 
 ```bash
@@ -18,7 +18,7 @@ make wheel
 
 ## Install
 
-- Prerequisites: .NET 9 runtime
+- Prerequisites: .NET 11 runtime
 
 ### From PyPI
 
