@@ -35,10 +35,10 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - name: Setup .NET 9
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: "11.0.x"
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -56,7 +56,7 @@ jobs:
         run: make check
 
       - name: Build and install wheel
-        run: make install RID=${{ matrix.rid }} TFM=net9.0 PLAT=${{ matrix.plat }}
+        run: make install RID=${{ matrix.rid }} TFM=net11.0 PLAT=${{ matrix.plat }}
 
       - name: Smoke test wheel
         run: |
@@ -87,10 +87,10 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      - name: Setup .NET 9
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: "11.0.x"
 
       - name: Setup R
         uses: r-lib/actions/setup-r@v2
@@ -107,7 +107,7 @@ jobs:
       - name: Build and test R package
         shell: bash
         run: |
-          dotnet publish src/LpjGuess.Runner.CLI -c Release -f net9.0 -r ${{ matrix.rid }} --self-contained true -p:UseAppHost=true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/r/${{ matrix.rid }}
+          dotnet publish src/LpjGuess.Runner.CLI -c Release -f net11.0 -r ${{ matrix.rid }} --self-contained true -p:UseAppHost=true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/r/${{ matrix.rid }}
           mkdir -p r/inst/runner
           cp publish/r/${{ matrix.rid }}/lpjg-experiment${{ matrix.rid == 'win-x64' && '.exe' || '' }} r/inst/runner/
           printf 'inst/runner/%s\n' 'lpjg-experiment${{ matrix.rid == 'win-x64' && '.exe' || '' }}' > r/BinaryFiles
