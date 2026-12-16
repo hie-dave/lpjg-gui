@@ -476,6 +476,19 @@ sla 53.1
     }
 
     [Fact]
+    public void TestParseDuplicateBlocks()
+    {
+        string content = """
+param "test" (str "value1")
+param "test" (str "value2")
+""";
+        var parser = new InstructionFileParser(content, string.Empty);
+
+        string? value = parser.GetBlockParameter("param", "test", "str")?.AsString();
+        Assert.Equal("value2", value);
+    }
+
+    [Fact]
     public void TestGenerateModifiedInlineBlockParameter()
     {
         string content = "param \"test_param\" (str \"old_value\")";

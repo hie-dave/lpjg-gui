@@ -603,7 +603,7 @@ public partial class InstructionFileParser : IInstructionFileParser
     {
         return items
             .OfType<Block>()
-            .FirstOrDefault(b => b.Type == type && b.Name == name);
+            .LastOrDefault(b => b.Type == type && b.Name == name);
     }
 
     /// <summary>

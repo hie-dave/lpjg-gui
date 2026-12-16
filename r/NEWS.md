@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixes
+
+- Fixed handling of duplicate/overridden blocks. This solves problems with file path
+  normalisation.
+
 ## [lpjguessRunner 1.0.1] - 2026-11-18
 
 - Add support for overriding model process environment variables. If needed, use

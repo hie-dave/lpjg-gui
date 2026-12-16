@@ -12,6 +12,11 @@ runner itself, in addition to changes in the Python wrapper.
 
 ## [Unreleased]
 
+### Fixes
+
+- Fix handling of duplicate/overridden blocks. This solves problems with file
+  path normalisation.
+
 ## [2.1.1] - 2026-11-18
 
 ### Updates
