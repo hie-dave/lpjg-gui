@@ -59,8 +59,14 @@ jobs:
         run: make install RID=${{ matrix.rid }} TFM=net11.0 PLAT=${{ matrix.plat }}
 
       - name: Smoke test wheel
+        shell: python
         run: |
-          python -c "import lpjguess_runner as m; print('Imported:', m.__name__)"
+          from importlib.util import find_spec
+          import lpjguess.runner
+
+          assert lpjguess.__spec__.origin is None, "lpjguess must be a shared namespace"
+          assert find_spec("lpjguess_runner") is None
+          assert lpjguess.runner.simulation("smoke", []).Name == "smoke"
 
       - name: Upload wheel artifact
         uses: actions/upload-artifact@v7

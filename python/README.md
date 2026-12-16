@@ -26,6 +26,9 @@ make wheel
 pip install lpjguess-runner
 ```
 
+Import the runner as `lpjguess.runner`. If you're upgrading, replace
+`lpjguess_runner` with `lpjguess.runner` in your imports.
+
 ### From Source
 
 ```bash
@@ -97,7 +100,7 @@ Notes for Python users:
 ## Example Usage
 
 ```python
-from lpjguess_runner import *
+from lpjguess.runner import *
 
 run_settings = RunSettings.Local(
     "/path/to/guess/executable",
@@ -215,7 +218,7 @@ overridden in subclasses.
 Example: capture stdout/stderr and print compact progress
 
 ```python
-from lpjguess_runner import *
+from lpjguess.runner import *
 import threading
 
 class MyOutput(CustomOutputHelper):
@@ -262,7 +265,7 @@ strings.
 
 ```python
 from itertools import product
-from lpjguess_runner import simulation, TopLevelParameter, BlockParameter
+from lpjguess.runner import simulation, TopLevelParameter, BlockParameter
 
 param_grid = {
     "wateruptake": ["wcont", "rootdist"],

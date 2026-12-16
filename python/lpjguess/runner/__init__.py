@@ -1,4 +1,4 @@
-# lpjguess/__init__.py
+"""Python bindings for the LPJ-GUESS simulation runner."""
 
 from ._loader import ensure_loaded
 ensure_loaded() # TODO: lazy loading?

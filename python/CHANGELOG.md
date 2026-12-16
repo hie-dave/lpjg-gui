@@ -12,6 +12,12 @@ runner itself, in addition to changes in the Python wrapper.
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- The Python import path has moved from `lpjguess_runner` to `lpjguess.runner`.
+  Use `from lpjguess.runner import RunSettings, run_simulations` in your code.
+  The PyPI package name remains `lpjguess-runner`.
+
 ### Fixes
 
 - Fix handling of duplicate/overridden blocks. This solves problems with file

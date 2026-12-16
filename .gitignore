@@ -5,8 +5,7 @@ TestResults
 publish/
 python/build
 python/dist
-python/lpjguess_runner/rids
-python/lpjguess_runner/__pycache__
+python/lpjguess/runner/rids
 *.egg-info
 r/inst
 r/BinaryFiles

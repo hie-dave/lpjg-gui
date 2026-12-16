@@ -1,4 +1,4 @@
-# lpjguess/_loader.py
+"""Load the .NET assemblies bundled with lpjguess.runner."""
 
 from __future__ import annotations
 import sys, platform
@@ -36,7 +36,7 @@ def _detect_rid():
     raise RuntimeError(f"Unsupported platform: system={system}, machine={machine}")
 
 def _rid_path() -> Path:
-    # Package data: lpjguess/rids/<rid>/
+    # Package data: lpjguess/runner/rids/<rid>/
     pkg_dir = Path(__file__).resolve().parent
     rid = _detect_rid()
     path = pkg_dir / "rids" / rid

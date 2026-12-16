@@ -37,11 +37,12 @@ Changelog = "https://github.com/hie-dave/lpjg-gui/blob/master/python/CHANGELOG.m
 include-package-data = false
 
 [tool.setuptools.package-data]
-lpjguess_runner = ["rids/**"]
+"lpjguess.runner" = ["rids/**"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["lpjguess_runner"]
+include = ["lpjguess.runner"]
+namespaces = true
 
 [tool.setuptools_scm]
 root = ".."
