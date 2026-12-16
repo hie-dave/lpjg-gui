@@ -97,7 +97,7 @@ dev: clean-py publish stage wheel
 clean-r:
 	rm -rf $(R_PUBLISH_OUT) $(R_RUNNER_DIR) r/BinaryFiles
 	rm -rf r/man/*.Rd
-	rm lpjguessRunner_*.tar.gz
+	rm -f lpjguessRunner_*.tar.gz
 
 # Self-contained single-file CLI payload. Build one R source archive per target RID.
 publish-r:
