@@ -3,7 +3,7 @@ SLN=src/LpjGuess.sln
 # Defaults (override on CLI):
 RID ?= linux-x64
 PLAT ?= manylinux2014_x86_64
-TFM ?= net9.0
+TFM ?= net11.0
 PUBLISH_OUT := publish/$(RID)
 PKG_RIDS_DIR := python/lpjguess_runner/rids/$(RID)
 DIST_DIR := python/dist

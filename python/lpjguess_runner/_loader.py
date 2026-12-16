@@ -13,7 +13,7 @@ load("coreclr")
 import clr
 from System import AppDomain
 
-_TFM = "net9.0"
+_TFM = "net11.0"
 _LOADED = False
 
 # Detect the RID (.NET Runtime Identifier) for the current platform.

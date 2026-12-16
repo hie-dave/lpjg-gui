@@ -9,7 +9,7 @@
 			"type": "coreclr",
 			"request": "launch",
 			"preLaunchTask": "build",
-			"program": "${workspaceFolder}/src/LpjGuess.Frontend/bin/Debug/net9.0/LpjGuess.dll",
+			"program": "${workspaceFolder}/src/LpjGuess.Frontend/bin/Debug/net11.0/LpjGuess.dll",
 			"args": [],
 			"cwd": "${workspaceFolder}",
 			"console": "internalConsole",
@@ -20,7 +20,7 @@
 			"type": "coreclr",
 			"request": "launch",
 			"preLaunchTask": "build",
-			"program": "${workspaceFolder}/src/LpjGuess.Runner.CLI/bin/Debug/net9.0/lpjg-experiment.dll",
+			"program": "${workspaceFolder}/src/LpjGuess.Runner.CLI/bin/Debug/net11.0/lpjg-experiment.dll",
 			"args": [
 				"${workspaceFolder}/debug.toml"
 			],

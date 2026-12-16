@@ -12,7 +12,7 @@
             system.file("runner", executable, package = "lpjguessRunner"),
             system.file("runner", "lpjg-experiment.dll",
                         package = "lpjguessRunner"),
-            file.path("src", "LpjGuess.Runner.CLI", "bin", "Debug", "net9.0",
+            file.path("src", "LpjGuess.Runner.CLI", "bin", "Debug", "net11.0",
                       "lpjg-experiment.dll")
         )
         candidates <- candidates[nzchar(candidates) & file.exists(candidates)]
