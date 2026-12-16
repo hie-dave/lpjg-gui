@@ -4,8 +4,8 @@
 
 ### Fixes
 
-- Fixed handling of duplicate/overridden blocks. This solves problems with file path
-  normalisation.
+- Fixed handling of duplicate/overridden blocks. This solves problems with file
+  path normalisation.
 
 ## [lpjguessRunner 1.0.1] - 2026-11-18
 
