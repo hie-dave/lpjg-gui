@@ -12,6 +12,8 @@ runner itself, in addition to changes in the Python wrapper.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-17
+
 ### Breaking Changes
 
 - The Python import path has moved from `lpjguess_runner` to `lpjguess.runner`.
