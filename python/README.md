@@ -39,11 +39,11 @@ make install-user            # install for the current user
 
 ## Concepts and Workflow
 
-This package is a thin Python wrapper around a .NET job runner for LPJ-Guess.
+This package is a thin Python wrapper around a .NET job runner for LPJ-GUESS.
 A typical workflow configures a run, defines which simulations to execute, and
 optionally customises how progress and model output are handled.
 
-- **Run settings**: A `RunSettings` object specifies the LPJ-Guess executable
+- **Run settings**: A `RunSettings` object specifies the LPJ-GUESS executable
   path, output directory, input module, CPU count, and job name.
 
 - **Simulations**: A list of `Simulation` objects describes variations to apply
@@ -78,7 +78,7 @@ optionally customises how progress and model output are handled.
   See the "Customising Progress and Output" section below for more details.
 
 - **Outputs**: Files are written under the output directory specified in
-  `RunSettings`. The structure depends on the LPJ-Guess configuration and
+  `RunSettings`. The structure depends on the LPJ-GUESS configuration and
   runner settings.
 
 - **Result**: `run_simulations(...)` returns an `ExperimentResult` with summary

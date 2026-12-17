@@ -239,7 +239,7 @@ list_simulations <- function(x) {
 #' List LPJ-GUESS output files
 #'
 #' @param x Output directory, run settings object, `lpjguess_result`, or a
-#'   simulation table returned by [list_simulations()].
+#'   simulation table returned by [lpjguessRunner::list_simulations()].
 #' @param simulations Optional simulation name filter.
 #' @param base_ins Optional base instruction-file filter, useful when the same
 #'   simulation name was run for multiple instruction files.
@@ -285,7 +285,7 @@ list_outputs <- function(x, simulations = NULL, base_ins = NULL) {
 #' List LPJ-GUESS log files
 #'
 #' @param x Output directory, run settings object, `lpjguess_result`, or a
-#'   simulation table returned by [list_simulations()].
+#'   simulation table returned by [lpjguessRunner::list_simulations()].
 #' @param simulations Optional simulation name filter.
 #' @param base_ins Optional base instruction-file filter, useful when the same
 #'   simulation name was run for multiple instruction files.
@@ -342,8 +342,8 @@ list_logs <- function(x, simulations = NULL, base_ins = NULL) {
 #' catalog.
 #'
 #' @param x Output directory, run settings object, `lpjguess_result`, a
-#'   simulation table returned by [list_simulations()], or a log table returned
-#'   by [list_logs()].
+#'   simulation table returned by [lpjguessRunner::list_simulations()], or a log
+#'   table returned by [lpjguessRunner::list_logs()].
 #' @param simulations Optional simulation name filter.
 #' @param base_ins Optional base instruction-file filter.
 #' @param combine If `TRUE`, return one table with all log lines. If `FALSE`,

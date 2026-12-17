@@ -37,7 +37,7 @@ The guess executable will typically be found in the build directory of an
 LPJ-GUESS checkout, e.g. `~/lpj-guess/build/guess`. On Windows, it will be
 `guesscmd.exe` (e.g. `C:\lpj-guess\build\guesscmd.exe`).
 
-## Running Simulations
+## Define and Run Simulations
 
 A simulation is a named set of changes applied to each instruction file.
 
@@ -176,12 +176,11 @@ cancellation of all runs. Runner failures are raised after all runs finish.
 
 ## Environment Overrides
 
-For most users, this will not be necessary, but if needed, you can override
-environment variables for the LPJ-GUESS runner using `environment_overrides()`.
-For example, to set `LD_LIBRARY_PATH`:
+Pass a named list to `environment_overrides` in `run_settings_local()` to
+change the environment of local LPJ-GUESS processes. This example replaces
+`PATH`, removes `LD_LIBRARY_PATH` and sets `EMPTY_VAR` to an empty string.
 
 ```{r}
-overrides <- environment_overrides(list(LD_LIBRARY_PATH = "/my/libs"))
 settings <- run_settings_local(
     guess_path = "/path/to/guess",
     output_directory = "runs",

@@ -153,7 +153,34 @@ R CMD INSTALL r
 
 For installation details, complete examples, local and PBS settings, parameter
 grid construction, output policies, callbacks, and asynchronous use, see the
-[R wrapper documentation](r/README.md).
+[lpjguessRunner documentation](https://hie-dave.github.io/lpjg-gui/)
+or the [R wrapper README](r/README.md).
+The site includes the [user guides](https://hie-dave.github.io/lpjg-gui/articles/),
+[function reference](https://hie-dave.github.io/lpjg-gui/reference/) and
+[R changelog](https://hie-dave.github.io/lpjg-gui/news/).
+
+#### Building and publishing the R documentation
+
+With R, Pandoc and the package dependencies installed, run these commands
+from the repository root to build the site locally. The examples use
+placeholder paths, so the build does not require LPJ-GUESS or .NET.
+
+```bash
+Rscript -e 'install.packages(c("pkgdown", "roxygen2"), repos = "https://cloud.r-project.org")'
+make site-r
+```
+
+Open `r/docs/index.html` to preview the site. Edit `r/README.md`, the roxygen
+comments in `r/R/`, the guides in `r/vignettes/` and `r/NEWS.md` to update
+the content. Use a heading such as `# lpjguessRunner 1.0.1 (2026-11-18)`
+for each release in the changelog.
+
+For the initial deployment, select **GitHub Actions** under **Settings →
+Pages → Build and deployment → Source**. Under **Settings → Environments →
+github-pages**, allow tags matching `r/v*.*.*` in the deployment rules.
+Pull requests build the site for validation. Pushing an `r/vX.Y.Z` tag that
+matches `r/DESCRIPTION` updates the site once the GitHub release succeeds.
+Each release replaces the previous site at the same URL.
 
 ## Screenshots
 

@@ -10,6 +10,7 @@ python/lpjguess/runner/rids
 r/inst
 r/BinaryFiles
 r/man
+r/docs/
 lpjguessRunner*.tar.gz
 r/example.r
 python/example.py

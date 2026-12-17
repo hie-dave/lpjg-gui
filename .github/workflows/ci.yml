@@ -150,6 +150,30 @@ jobs:
           path: lpjguessRunner_*.tar.gz
           if-no-files-found: error
 
+  build-r-docs:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/r/v')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "release"
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: r
+          needs: website
+          install-pandoc: true
+
+      - name: Build lpjguessRunner documentation
+        run: make site-r
+
+      - name: Upload R documentation for GitHub Pages
+        if: ${{ github.event_name == 'push' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: r/docs
+
   publish-pypi:
     if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/python/v') }}
     needs: package
@@ -197,6 +221,8 @@ jobs:
           tag_url="${GITHUB_REF_NAME//\//%2F}"
           url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag_url}"
           cat > dist/r-release-notes.md <<EOF
+          [lpjguessRunner documentation](https://hie-dave.github.io/lpjg-gui/) · [Changelog](https://hie-dave.github.io/lpjg-gui/news/)
+
           ## Installation
 
           Copy and paste this block into R or RStudio. It selects the archive
@@ -235,6 +261,24 @@ jobs:
           body_path: dist/r-release-notes.md
           files: dist/lpjguessRunner_*.tar.gz
           generate_release_notes: true
+
+  publish-r-docs:
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/r/v') }}
+    needs: [build-r-docs, publish-r-github]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy lpjguessRunner documentation
+        id: deployment
+        uses: actions/deploy-pages@v5
 
   publish-testpypi:
     if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/master') }}

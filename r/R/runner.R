@@ -111,25 +111,27 @@
 #' Start LPJ-GUESS simulations asynchronously
 #'
 #' `run_simulations_async()` starts `lpjg-experiment` in the background and
-#' returns a handle. Use [poll_run()] to consume progress and output events,
-#' [wait_run()] or [wait_runs()] to block until completion, or [cancel_run()] to request
+#' returns a handle. Use [lpjguessRunner::poll_run()] to consume progress and
+#' output events, [lpjguessRunner::wait_run()] or [lpjguessRunner::wait_runs()]
+#' to block until completion, or [lpjguessRunner::cancel_run()] to request
 #' cancellation.
 #'
-#' @param settings Runner settings created by [run_settings()] or
-#'   [run_settings_local()].
-#' @param simulations A simulation object created by [simulation()], or a list
-#'   of simulation objects.
+#' @param settings Runner settings created by [lpjguessRunner::run_settings()]
+#'   or [lpjguessRunner::run_settings_local()].
+#' @param simulations A simulation object created by
+#'   [lpjguessRunner::simulation()], or a list of simulation objects.
 #' @param instruction_files Character vector of LPJ-GUESS instruction files.
 #' @param pfts Optional character vector of PFT names to include. If provided,
 #' only these PFTs will be enabled for the simulations. If empty, whichever PFTs
 #' are enabled in the instruction files will be used.
 #' @param existing_output_policy Policy used when generated output already
-#'   exists. Common values are `"clean_managed"`, `"fail"`, and `"overwrite"`.
-#'   Multiple policy flags may be supplied as a character vector.
+#'   exists. Options are `"clean_managed"`, `"prune_stale"`, `"preserve"`, and
+#'   `"fail"`. Multiple policy flags may be supplied as a character vector.
 #'
 #' @return An object of class `lpjguess_run`. The handle contains process state
-#'   and accumulated runner events and is intended to be passed to [poll_run()],
-#'   [wait_run()], or [cancel_run()].
+#'   and accumulated runner events and is intended to be passed to
+#'   [lpjguessRunner::poll_run()], [lpjguessRunner::wait_run()], or
+#'   [lpjguessRunner::cancel_run()].
 #'
 #' @examples
 #' \dontrun{
@@ -201,23 +203,23 @@ run_simulations_async <- function(settings, simulations, instruction_files,
 
 #' Poll, wait for, or cancel an asynchronous LPJ-GUESS run
 #'
-#' These functions operate on handles returned by [run_simulations_async()].
-#' `poll_run()` consumes any available runner events and returns whether the
-#' process is still alive. `wait_run()` blocks until the run completes and
-#' returns the final result. `cancel_run()` requests cancellation and returns
-#' the handle invisibly.
+#' These functions operate on handles returned by
+#' [lpjguessRunner::run_simulations_async()]. `poll_run()` consumes any
+#' available runner events and returns whether the process is still alive.
+#' `wait_run()` blocks until the run completes and returns the final result.
+#' `cancel_run()` requests cancellation and returns the handle invisibly.
 #'
 #' @param handle An `lpjguess_run` handle returned by
-#'   [run_simulations_async()].
-#' @param timeout Maximum time, in milliseconds, for [poll_run()] to wait for
-#'   process output before returning.
+#'   [lpjguessRunner::run_simulations_async()].
+#' @param timeout Maximum time, in milliseconds, for
+#'   [lpjguessRunner::poll_run()] to wait for process output before returning.
 #' @param progress Progress handling. Pass `TRUE` for the default one-line
 #'   progress display, `NULL` to suppress progress, or a callback function
 #'   invoked with the decoded progress payload.
 #' @param output Optional callback function invoked for model-output events. The
 #'   callback receives one argument: the decoded event payload.
 #' @param poll_interval Polling interval, in milliseconds, used by
-#'   [wait_run()] while the process is alive.
+#'   [lpjguessRunner::wait_run()] while the process is alive.
 #'
 #' @return `poll_run()` invisibly returns `TRUE` while the process is still
 #'   running and `FALSE` after it exits. `wait_run()` returns an
@@ -293,14 +295,14 @@ wait_run <- function(handle, progress = NULL, output = NULL,
 #' Wait for multiple asynchronous LPJ-GUESS runs
 #'
 #' Polls all handles until every run has finished, displaying one overall
-#' progress line in the same format as [run_simulations()]. Progress percentages
-#' are weighted by each run's total simulation count. The display begins once
-#' all runs have reported their totals. Previously consumed events are included.
-#' All runs are drained before runner failures are raised; interrupting the wait
-#' requests cancellation of every running handle.
+#' progress line in the same format as [lpjguessRunner::run_simulations()].
+#' Progress percentages are weighted by each run's total simulation count. The
+#' display begins once all runs have reported their totals. Previously consumed
+#' events are included. All runs are drained before runner failures are raised;
+#' interrupting the wait requests cancellation of every running handle.
 #'
 #' @param handles A non-empty list of distinct `lpjguess_run` handles returned
-#'   by [run_simulations_async()].
+#'   by [lpjguessRunner::run_simulations_async()].
 #' @param progress `TRUE` for the default display, `NULL` to suppress it, or a
 #'   callback receiving aggregate `percent`, `completed`, `total`, and
 #'   `elapsed_seconds` (time since this wait began).
@@ -388,10 +390,10 @@ cancel_run <- function(handle) {
 #' starts the runner, streams runner events through optional callbacks, waits
 #' for completion, and returns the final result.
 #'
-#' @param settings Runner settings created by [run_settings()] or
-#'   [run_settings_local()].
-#' @param simulations A simulation object created by [simulation()], or a list
-#'   of simulation objects.
+#' @param settings Runner settings created by [lpjguessRunner::run_settings()]
+#'   or [lpjguessRunner::run_settings_local()].
+#' @param simulations A simulation object created by
+#'   [lpjguessRunner::simulation()], or a list of simulation objects.
 #' @param instruction_files Character vector of LPJ-GUESS instruction files.
 #' @param pfts Optional character vector of PFT names to include.
 #' @param progress Progress handling. The default `TRUE` prints a one-line
@@ -400,9 +402,9 @@ cancel_run <- function(handle) {
 #' @param output Optional callback function invoked for model-output events. The
 #'   callback receives one argument: the decoded event payload.
 #' @param existing_output_policy Policy used when generated output already
-#'   exists. Common values are `"clean_managed"`, `"fail"`, and `"overwrite"`.
-#'   Multiple policy flags may be supplied as a character vector and are passed
-#'   to the runner as a comma-separated value.
+#'   exists. Options are `"clean_managed"`, `"prune_stale"`, `"preserve"`, and
+#'   `"fail"`. Multiple policy flags may be supplied as a character vector and
+#'   are passed to the runner as a comma-separated value.
 #'
 #' @return An `lpjguess_result` object. The result contains the decoded summary
 #'   returned by the runner, including total, successful, and failed job counts.

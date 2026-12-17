@@ -19,7 +19,7 @@ VENV ?= .venv
 
 WHEEL := $(DIST_DIR)/lpjguess_runner-*-none-$(PLAT).whl
 
-.PHONY: clean build run check coverage clean-py publish stage wheel install dev install-venv install-user clean-venv publish-r stage-r docs-r check-r
+.PHONY: clean build run check coverage clean-py publish stage wheel install dev install-venv install-user clean-venv publish-r stage-r docs-r site-r check-r
 
 build:
 	dotnet build $(SLN)
@@ -96,7 +96,7 @@ dev: clean-py publish stage wheel
 # -----------------------------
 
 clean-r:
-	rm -rf $(R_PUBLISH_OUT) $(R_RUNNER_DIR) r/BinaryFiles
+	rm -rf $(R_PUBLISH_OUT) $(R_RUNNER_DIR) r/BinaryFiles r/docs
 	rm -rf r/man/*.Rd
 	rm -f lpjguessRunner_*.tar.gz
 
@@ -112,6 +112,9 @@ stage-r: publish-r
 
 docs-r:
 	Rscript -e 'roxygen2::roxygenise("r", roclets = "rd")'
+
+site-r: docs-r
+	Rscript r/pkgdown/build.R
 
 build-r: clean-r stage-r docs-r
 	R CMD build r

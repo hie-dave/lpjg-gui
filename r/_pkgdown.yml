@@ -1,0 +1,48 @@
+url: https://hie-dave.github.io/lpjg-gui/
+
+template:
+  bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: "#12634f"
+    navbar-light-bg: "#e6f3ec"
+    navbar-dark-bg: "#14382f"
+
+repo:
+  url:
+    home: https://github.com/hie-dave/lpjg-gui/tree/master/r
+    source: https://github.com/hie-dave/lpjg-gui/blob/master/r/
+    issue: https://github.com/hie-dave/lpjg-gui/issues/
+    user: https://github.com/
+
+articles:
+  - title: User guides
+    navbar: ~
+    contents:
+      - running-simulations
+      - factorial-experiments
+      - reading-outputs
+
+reference:
+  - title: Define an experiment
+    contents:
+      - run_settings
+      - simulation
+      - top_level_parameter
+      - block_parameter
+  - title: Run and monitor simulations
+    contents:
+      - run_simulations
+      - run_simulations_async
+      - poll_run
+      - wait_runs
+  - title: Read outputs and logs
+    contents:
+      - list_simulations
+      - list_outputs
+      - read_output
+      - list_logs
+      - read_logs
+
+news:
+  cran_dates: false

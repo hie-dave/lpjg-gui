@@ -6,6 +6,9 @@ Authors@R: person("Drew", "Holzworth", role = c("aut", "cre"),
 Author: Drew Holzworth [aut, cre]
 Description: Constructs and runs LPJ-GUESS simulation experiments through the
     versioned machine interface provided by lpjg-experiment.
+URL: https://hie-dave.github.io/lpjg-gui/,
+    https://github.com/hie-dave/lpjg-gui/tree/master/r
+BugReports: https://github.com/hie-dave/lpjg-gui/issues
 License: MIT + file LICENSE
 Encoding: UTF-8
 SystemRequirements: Matching operating system and architecture for bundled runner
@@ -17,6 +20,8 @@ Suggests:
     knitr,
     rmarkdown,
     testthat (>= 3.0.0)
+Config/Needs/website: pkgdown, roxygen2, xml2
 Config/testthat/edition: 3
+Config/roxygen2/markdown: TRUE
 Config/roxygen2/version: 8.1.0
 VignetteBuilder: knitr

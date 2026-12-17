@@ -68,7 +68,8 @@
 #'   existing list; assigning `overrides$NAME <- NULL` deletes the list entry.
 #'
 #' @return A named list suitable for the `settings` argument of
-#'   [run_simulations()] or [run_simulations_async()].
+#'   [lpjguessRunner::run_simulations()] or
+#'   [lpjguessRunner::run_simulations_async()].
 #'
 #' @examples
 #' settings <- run_settings_local(
@@ -129,9 +130,9 @@ run_settings_local <- function(guess_path, output_directory,
 
 #' Describe a top-level LPJ-GUESS parameter change
 #'
-#' Parameter changes are used inside [simulation()] definitions. A top-level
-#' parameter targets a setting in the instruction file outside named blocks -
-#' e.g. `npatch`, `nyear_spinup`, etc.
+#' Parameter changes are used inside [lpjguessRunner::simulation()] definitions.
+#' A top-level parameter targets a setting in the instruction file outside named
+#' blocks - e.g. `npatch`, `nyear_spinup`, etc.
 #'
 #' @param name Parameter name in the LPJ-GUESS instruction file.
 #' @param value Replacement value.
@@ -151,7 +152,7 @@ top_level_parameter <- function(name, value) {
 #' Describe a block-scoped LPJ-GUESS parameter change
 #'
 #' Block parameters target settings inside a named LPJ-GUESS instruction-file
-#' block, such as a PFT or or group block.
+#' block, such as a PFT or group block.
 #'
 #' @param block_type Type of block to edit, for example `"pft"`.
 #' @param block_name Name of the specific block to edit, e.g. `"TeBE"`.
@@ -174,18 +175,21 @@ block_parameter <- function(block_type, block_name, name, value) {
 #'
 #' A simulation is a named collection of parameter changes applied to each input
 #' instruction file. Pass one or more values created by
-#' [top_level_parameter()] or [block_parameter()], either as separate arguments
-#' or as a single list.
+#' [lpjguessRunner::top_level_parameter()] or
+#' [lpjguessRunner::block_parameter()], either as separate arguments or as a
+#' single list.
 #'
-#' To run the returned simulation, pass it to [run_simulations()] or
-#' [run_simulations_async()].
+#' To run the returned simulation, pass it to
+#' [lpjguessRunner::run_simulations()] or
+#' [lpjguessRunner::run_simulations_async()].
 #'
 #' @param name Simulation name. The runner uses this in generated output paths
 #'   and result metadata.
 #' @param ... Parameter changes, or a single list of parameter changes.
 #'
 #' @return A named list suitable for the `simulations` argument of
-#'   [run_simulations()] or [run_simulations_async()].
+#'   [lpjguessRunner::run_simulations()] or
+#'   [lpjguessRunner::run_simulations_async()].
 #'
 #' @examples
 #' sim1 <- simulation(
