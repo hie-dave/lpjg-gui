@@ -1,9 +1,10 @@
 # lpjguessRunner (development version)
 
-## Fixes
+# lpjguessRunner 1.0.2 (2026-12-17)
 
 - Fixed handling of duplicate/overridden blocks. This solves problems with file
   path normalisation.
+- Added documentation website
 
 # lpjguessRunner 1.0.1 (2026-11-18)
 
